@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!--3.	Faça um programa que leia e valide as seguintes informações:
+a.	Nome: maior que 3 caracteres;
+b.	Idade: entre 0 e 150;
+c.	Salário: maior que zero;
+d.	Sexo: 'f' ou 'm';
+e.	Estado Civil: 's', 'c', 'v', 'd';-->
+    <form action="">
+        <label for="">Nome :</label><br>
+        <input type="text" id="nome" placeholder="Digite o nome">
+        <br>
+        <label for="">Idade :</label><br>
+        <input type="text" id="idade" placeholder="Digite a idade"><br>
+        <br>
+        <label for="">Salário :</label><br>
+        <input type="text" id="salario" placeholder="Ex: 5000"><br>
+        <br>
+        <label for="">Sexo :</label><br>
+        <input type="text" id="sexo" placeholder="Digite f ou m">
+        <br><br>
+        <label for="">Estado Civil :</label><br>
+        <input type="text" id="ec" placeholder="Digite c , s, v , d">
+        <br>
+        <button type="button" onclick="validar()">Validar</button>
+    </form>
+    <div id="resposta"></div>
+    <script>
+        function validar() {
+            let nome = document.getElementById("nome").value;
+           //t = (nome.toUpperCase());
+           // alert(t);
+            t = (nome.length);
+            let idade = parseInt(document.getElementById("idade").value);
+            let salario = parseFloat(document.getElementById("salario").value);
+            let sexo = document.getElementById("sexo").value;
+            s = (sexo.toLowerCase()); // CONVERTE PAR MINUSCULO
+            let ec = document.getElementById("ec").value;
+            ec = (ec.toLowerCase()); // CONVERTE PAR MINUSCULO
+                        
+            
+            if (t < 3) {
+                document.getElementById("resposta").textContent += "tamanho de nome invalido!";
+            }
+            if (idade < 0 || idade > 150) {
+                document.getElementById("resposta").textContent += "Idade Invalida";
+            }
+            if (salario <= 0) {
+                document.getElementById("resposta").textContent += "Salário Invalido!";
+            }
+            if (s != "f" && s != "m") {
+                document.getElementById("resposta").textContent += "Sexo  Invalido!";
+            }
+            if (ec != "c" && ec != "s" && ec != "v" && ec != "d") {
+                document.getElementById("resposta").textContent += "Estado civil Invalido!";
+            }
+             
+
+
+
+        }
+
+    </script>
+</body>
+
+</html>
